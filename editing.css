@@ -17,6 +17,7 @@
             padding-left: 1dvw;
             font-size: calc(4dvh );
             gap: 1%;
+            z-index: 1010;
          }
         .promos{
             width: 100dvw;
@@ -25,12 +26,13 @@
             /* background-color: rgba(144, 237, 101, 0.532); */
             white-space: nowrap;
             font-family: sans-serif;
-    
+           
         }
         .promo-text{
             font-size: 15px;
             display: inline-block;
             animation: scroll-left 20s linear infinite;
+           
         }
             @keyframes scroll-left {
                 0% {
@@ -70,6 +72,32 @@
         .list-2-1:hover{ color:white; }
         .list-1-3:hover{ color:white; }
 
+        .list-3-1 li{
+            text-decoration: none;
+            list-style-type: none;
+            padding-left: 10px;            
+        }
+        .list-4-1 li{
+            text-decoration: none;
+            list-style-type: none;
+            padding-left: 10px;            
+        }        
+        .list-3-1 li:hover{
+           /* content: '↓ ';  */
+            font-weight:bolder;
+            background-color: blue;
+        }   
+        .list-4-1 li:hover{
+           /* content: '↓ ';  */
+            font-weight:bolder;
+            background-color: blue;
+        }   
+
+        #list-3-2, #list-4-2{
+            font-weight: 400;
+            padding: 0.1em 0.5em;
+        }
+
         .list-2-1:hover::before{
             content: '↓ '; 
             font-weight:bolder;
@@ -103,14 +131,16 @@
             margin-left: 0.5em;
         }  
 
+
         /* ************* Body ***************** */
     .MBody{
         background-color: rgba(204, 235, 201, 0.842);
         width: 100%;
         height: 100dvh;
         z-index: 100;
-        overflow: auto;
+        overflow: hidden;
         padding-top: 6dvh;
+        box-sizing: border-box;
     }    
     
     /* .MBody2{
@@ -121,37 +151,61 @@
         z-index: 100;
     }   */
 
-
+    .Div-Edit{
+        position: relative;
+        /* background-color: #00ff55; */
+        /* overflow: hidden; */
+    }
     /* ************* items ***************** */
     .searchbar{
-        /* top :20px; */
-        /* position: sticky; */
+        /* margin-top :5.9dvh; */
+        top : 0;
+        position: sticky;
         display: flex;
         justify-content:space-between;
         width: 100dvw;
-        height: 1.8em;
+        height: 6.5dvh;
         padding :0px 10px;
-
-        background-color: rgba(2, 2, 248, 0.503);
+        background-color: rgb(2, 2, 248);
+        z-index: 2;
     }
+
+
     input[type="search"]{
         font-size: 1em;
         padding-left: 10px;
+        /* height: fit-content; */
     }
+   .out{
+        box-sizing: border-box;
+        border: 1px solid #080808;
+        /* background-color: #00ff55; */
+        overflow: auto;
+        width: 100%;
+        height: 90vh;
+   }
+   .table-permision{
+    box-sizing: border-box;
+    overflow: auto;
+    width: 100%;
+    height: 90vh;
+   }
 /* ************************** TABLE  */
         table{ 
             /* border-collapse: collapse; */
-            max-width:100%; 
+            /* position: absolute; */
+            max-width:100dvw; 
+            /* height: 8%; */
             border: 1px solid black;
             padding:2px 2px; 
             font-size:  clamp(8px, 2dvw, 3rem);  
-            background-color: rgb(236, 233, 233);
-            /* overflow-x: hidden; */
+            background-color: rgb(235, 232, 232);
+             /* overflow-y: auto;  */
         }
         tr:nth-child(even){ 
             gap: 4px; 
             text-align: left; 
-            background-color: rgb(206, 199, 199);
+            background-color: rgb(228, 226, 226);
             /* padding: .2em .2em;        */
          }
         td:nth-child(n+5):nth-child(-n+7){ 
@@ -162,6 +216,9 @@
             border: 1px solid #777777;
             /* white-space: nowrap; */
              /* width: max(50%,100dvw); */
+         }
+         tr{
+            color: black;
          }
         tr:hover{ 
             background-color: #080808;
@@ -175,20 +232,25 @@
          td:nth-child(5){
             text-align: right;
          }
-        #table-1 th, #table-p th{ 
-            
+        thead{
+            position: sticky;
+            top: 0;
+            z-index: 200;
+         }
+        #table-1 th, #table-p th, #table-new-1 th, #table-create th{ 
+              /* margin-top: 10px; */
             background-color: rgb(0, 0, 0);
-            color: white;   
+            color: rgb(255, 253, 253);   
             padding: 10px;
             font-size: clamp(8px, 2dvw, 3rem);   
             position: sticky;
             top :0;
-            /* overflow: hidden; */
+            /* z-index: 1; */
         }         
 
 
         
-#editbox-close {
+#editbox-close,#editbox-close-create {
    display: none;
     position: fixed;
     top: 0; left: 0; width: 100dvw; height: 100dvh;
@@ -203,7 +265,9 @@
     z-index: 10000;
 }
 
-
+/* .table-div{
+    background-color: #00ff55;
+} */
 
 .center-Btn{
     display: flex;
@@ -230,14 +294,23 @@
     scale: 1.1; 
 }
 
+.btn-File{
+     display: flex; 
+     justify-content: center;
+     flex-direction: row;
+   
+}
+
 *******************************  form *****************
-#dForm, #per-Form{
+#dForm, #per-Form,#cForm{
     display: flex;
     justify-content: center; 
+    align-items: flex-start;;
+    gap: 10px;
 }
 
 
-.Form-container, .permission-form, .promo-container{
+.Form-container, .permission-form, .promo-container, .Form-container-create{
     display: flex;
     gap: 3px;
     flex-direction: column;
@@ -252,8 +325,9 @@
 input{
     font-size: clamp(10px, 2dvw, 3rem);
     padding-left: 5px;
+    border: none;
 }
-.alert-box, .permision-box, .promo-box{
+.alert-box, .permision-box, .promo-box, .cf-box, .savewait{
     font-size: clamp(1rem, 5vw, 5rem);
     position: absolute;
     top: 50dvh; left: 50dvw;
@@ -271,6 +345,7 @@ input{
     overflow: auto;
     border: 3px solid rgba(129, 190, 234, 0.865);
     box-shadow: 10px 10px 15px 2px ;
+    z-index: 1000;
 }
 
 .text-area{
@@ -309,3 +384,199 @@ select option:hover{
 /* #Member-Approval{
     position: relative;
 } */
+ .Arrival{
+    display: flex;
+    width: 100dvw;
+    height: 100dvh;
+    min-width: 40dvw;
+     /* box-sizing: border-box; */
+    border: 1px solid #080808;
+    background : linear-gradient(90deg, #ff6a00ab, #ee0978ae, #9b9d1d);
+    opacity: 90;
+    color: white;
+    /* overflow: auto; */
+    box-sizing: border-box;
+    /* z-index: 500; */
+ }
+ .headArrival{
+    /* position: relative; */
+    /* border-collapse: collapse; */
+    position:sticky;
+    top:0;
+    display: flex;
+    color : rgb(10, 10, 10);
+     font-size: clamp(16px, 2.8vw,2rem);
+    width: 100dvw;
+    /* min-width: 40dvw; */
+    justify-content:space-between;
+    align-items: center;
+    padding: 0px 1rem;
+    height: 6dvh;
+    margin: -1px;
+    background :  linear-gradient(90deg, #00ff55, #f8f12c);
+    z-index: 3;
+ }
+  .headArrival2{
+    position: relative;
+    color :rgb(253, 251, 251);
+    font-size: 15px;
+    width: 100%;
+    padding: 5px 3px;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    box-sizing: border-box;
+ }
+#ListMonthArrival li{
+    padding: 5px;
+    font-size: clap(10px, 2dvw, 1.6rem);
+}
+ #ListMonth {
+    position:absolute;
+    top: 5.5dvh;
+    width:max-contents;
+    height: fit-content;
+    margin-bottom:10px ;
+    max-height: 60dvh ;
+    color: rgb(3, 3, 3);
+    font-size: clap(16px,2vw,1.6rem);
+    background: linear-gradient(45deg, #ffc800, #a6f82c);
+    border: 1px solid rgb(9, 9, 0);
+    padding: 10px 5px;
+    overflow-y: auto;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(57, 122, 252, 0.925);
+    /* display: none; */
+}
+#ListMonth li:hover, #ListMonthArrival li:hover{
+    background: rgb(39, 39, 38);
+    color: rgb(255, 255, 255); 
+    /* padding: 10px 5px; */
+}
+#firsttime{
+    display: flexbox;
+    justify-content: center;
+    align-items: center;
+}
+
+#ListMonthArrival{
+    position:absolute;
+    top: 5.5dvh;
+    /* left: -10dvw; */
+    width:max-contents;
+    /* width: 40%; */
+    height: fit-content;
+    margin-bottom:10px ;
+    max-height: 60dvh ;
+    color: rgb(3, 3, 3);
+    font-size: clap(16px,2vw,1.6rem);
+    background: linear-gradient(45deg, #ffc800, #a6f82c);
+    border: 1px solid rgb(9, 9, 0);
+    padding: 10px 5px;
+    overflow-y: auto;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(57, 122, 252, 0.925);
+}
+
+
+.openClose{
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+    align-items: center;
+    text-decoration: none;
+    list-style-type: none;
+    gap:1em;
+    border-radius: 50%;
+    /* padding: 0px 5px; */
+    font-size: clamp(16px, 1.8vw,2rem);
+    /* background-color: #f3fb02; */
+}
+
+.openClose li:hover{
+    /* background-color: #ffc800;  */
+    color: rgb(255, 255, 255);
+    /* scale: 1.2; */
+    /* padding: 0px 5px;   */
+}
+.openClose li:hover::after{
+     content: attr(data-name);
+     position: absolute;
+     margin-top: 2rem;
+     width: auto;
+     height: 8dvh;
+     font-size: 2rem;
+     /* padding: 10px 10px; */
+     /* transform: translate(-50%, -50%); */
+     color:black;
+     margin-left: -3rem;
+     border-radius: 5px;
+     background-color: #f3fb02;
+}
+
+#addedit-2{
+    display: flex;
+    flex-direction: row;
+    /* justify-content:space-evenly;
+    align-items: center;
+    gap:1em;
+    font-size: clamp(16px, 2.8vw,2rem); */
+}
+.Arrival-Add {
+    display: flex;
+    flex-direction: row;
+    justify-content:space-evenly;
+    align-items: center;
+    text-decoration: none;
+    list-style-type: none;
+    gap:1em;
+    font-size: clamp(16px, 2.8vw,2rem);
+}
+
+.Arrival-Add li:hover{
+    background: rgb(39, 39, 38);
+    color: rgb(255, 255, 255);
+    border-radius: 5px;
+     padding: 0px 5px; 
+}
+
+.cf-box{
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(16px, 2.1vw,2rem);
+    padding: 2rem 10px;
+    gap:8px;
+}
+  #stockStatus{
+     font-size: clamp(8px, 2.1vw,2rem);
+}
+
+    #NEW-one{
+        position: absolute; 
+        top: 12dvh;
+        z-index: 1000; 
+         width: 70%;  
+         right :0%;
+         background-color: #e0e2e1;
+    }
+
+.new-table{
+    height: 70dvh;  
+    position: relative;
+    box-sizing: border-box;
+    border: 1px solid #080808;
+    overflow: auto;
+    border-radius: 5px;
+
+}    
+.new-one-searchbar{
+        top : 0;
+        position: sticky;
+        display: flex;
+        justify-content:space-between;
+        width: auto;
+        height: 6.5dvh;
+        padding :0px 10px;
+        background-color: rgb(2, 2, 248);
+        z-index: 2;
+    }

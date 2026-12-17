@@ -6,6 +6,7 @@
     <title>Control Menu</title>
     <link rel="stylesheet" href="./editing.css">
     <!-- <script src ="/editing.js" defer></script> -->
+   
 </head>
 <body> 
     <div class ="M-con">  
@@ -32,10 +33,17 @@
                 </ul>    
                 <ul class="list-1-3" onclick="clicklist2()">ITEMS
                     <div id="list-1-3" style="display: none;" >
-                        <li> <a href="#">Availability</a></li>
-                        <!-- <li > <a href="product.html">Edit Item</a></li> -->
-                         <li onclick="availability()"> <a href="#">Updating Item</a></li>
-                        <li> <a href="#">Add New Item</a></li>
+
+                        <li onclick="pa2()" > <a href="#">Add Item</a> 
+                            <ul class ="list-4-1"> 
+                                <div id="list-4-2" style="display:none;" >
+                                    <li onclick="Add_Adjust('01')">Arrival Items</li>
+                                    <li onclick="Add_Adjust('02')">Price Adjustment</li>
+                                </div> 
+                            </ul>   
+                          </li>                       
+                         <!-- <li onclick="Add_Adjust('Arrival')"> <a href="#">Arrival Item</a> </li> -->
+                         <li onclick="availability()"> <a href="#">Update Item</a></li>
                     </div>
                 </ul>
             </ul>
@@ -57,11 +65,14 @@
                         </form>
                     </div>
                 </div>
-
+                
+                <!-- <div id="ListMonth" style="display:none;" >
+                    <ul id="myMList"></ul>
+                </div> -->
 
                 <div id = "Member-Approval" style="display: none;">
                     <div class="Member-Search"> 
-                        <input type="text" class="input-type" name="username" onkeydown="checkmember(event)" style="width:55%;" placeholder="Enter Member Name or Press Enter to View All">  
+                        <input type="text" class="input-type" name="username" onkeydown="checkmember(event)" style="width:55%; text-transform: uppercase;" placeholder="Enter Member Name or Press Enter to View All">  
                         <button type="button" class="close-btn" onclick="backtomenu1()"> Back to Menu</button>
                     </div> 
                      <div class ="table-permision">  
@@ -83,6 +94,21 @@
                 </div>
 
 <!-- ******** -->
+                <div id="createFile" style="display: none;" >
+                    <div class="cf-box"><h2 style="text-align: center;">Create New files </h2>
+                        <div>
+                            Control No : <input type="text" id="ctrlno" name="filectrlno" size="20" readonly style="text-transform: uppercase;font-size: 1em; background-color: aquamarine;" > 
+                        </div>
+                        <div>   
+                            Enter Content : <input type="text" id="ctrlno1" name="FileContent" size="30" style="text-transform: uppercase; font-size: 1em;" style ="background-color: rgb(205, 225, 249); border:none;">
+                         </div>
+                         <div class = "btn-File">
+                            <button type ="button" class="close-btn" onclick=createFiles()>Save</button>
+                            <button type ="button" class="close-btn" onclick="btnArrival()">Back</button>
+                         </div>
+                    </div>
+                     
+                </div>
 
                 <div id="permissionbox-close">
                     <div class="permision-box"> <h2 style="text-align: center;">Edit Permission </h2>
@@ -127,61 +153,143 @@
 
                 <div id = "Div-Edit" style="display: none;">   
                     <div class="searchbar"> 
-                        <input type="text" class="input-type" name="part_no" onkeydown="checkEnter(event)" style="width:55%;"placeholder="Enter Part No or Press Enter to View All">  
+                        <input type="text" class="input-type" name="part_no" onfocus="this.value=''"  onkeydown="checkEnter(event)" style="width:40%; text-transform: uppercase; font-size: clamp(10px, 1.6vw,2rem);" placeholder="Enter Part No or Enter ">  
                         <button type="button" class="close-btn" onclick="backtomenu1()"> Back to Menu</button>
                     </div>  
+                    <div class = "out">
+                        <div class ="table-div">  
+                            <table id="table-1">
+                                <thead>
+                                    <tr>
+                                    <th>ID</th>
+                                    <th>Part No</th>
+                                    <th>Brand</th>
+                                    <th>Description</th>
+                                    <th>Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table> 
+                        </div>  
+                    </div>        
+                </div>
+                <!-- ********************** arrival ************** -->
 
-                    <div class ="table-div">  
-                        <table id="table-1">
-                            <thead>
-                                <tr>
-                                <th>ID</th>
-                                <th>Part No</th>
-                                <th>Brand</th>
-                                <th>Description</th>
-                                <th>Price</th>
-                                </tr>
-                            </thead>
+                <div class="Arrival" style="display: none;">
+                    <div class="headArrival"> <p id="stockStatus">Make Report</p>
+                        <div id="firsttime">
+                            <ul class="openClose">
+                                <li id="add1" onclick ='OpenArrival("00")' data-name="Create"><img src="iCreate.png" alt="" style="margin-top: 5px; width:30px;border-radius: 50px;" ></li>
+                                <li id="add2" onclick="OpenArrival('11')" data-name="Open File" ><img src="iOpen.png" alt="" style="margin-top: 5px; width:33px;border-radius: 50px;" ></li>
+                                    <div id="ListMonth" style="display: none;">
+                                        <ul id="myMList"></ul>
+                                    </div>
+
+                                    <div id="ListMonthArrival" style="display: none;">
+                                        <ul id="myarrival"></ul>
+                                    </div>
+                                       
+                            </ul>
+                        </div>
+                        <div >
+                            <ul class ="Arrival-Add">
+                                <div id="addedit-1" style="display:none;">
+                                    <li onclick="AddCreate()">Add</li>   
+                                </div>
+                                <div id="addedit-3" style="display:none;">   
+                                    <li onclick="Savecreate()">Save</li>
+                                </div>
+                                <div id="addedit-4">
+                                    <li onclick="closearrival()">Back</li>
+                                </div>
+                            </ul>
+                        </div>    
+                    </div>
+                    <div style="overflow: auto;">
+                        <div class="headArrival2">
+                            <table id="table-create" style="display:none;" >
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Part No</th>
+                                            <th>Brand</th>
+                                            <th>Description</th>
+                                            <th>Price</th>
+                                            </tr>
+                                        </thead>
+                                <tbody></tbody>
+                            </table>                             
+                            <!-- <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quam nemo consequuntur dolorum facere aliquam. Placeat dignissimos consequatur animi iure, nam libero exercitationem explicabo quisquam qui pariatur voluptatem ullam repudiandae voluptatum?</p>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quibusdam quaerat nam itaque ipsa blanditiis eos, sit nisi reprehenderit facere, debitis animi ut labore neque dolor. Nihil nesciunt sapiente quos voluptatum quaerat, laboriosam modi. Eos dignissimos nisi deserunt esse mollitia quaerat quae porro saepe. Ducimus odit totam, eius quis mollitia vero?</p>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur at iusto deleniti veniam. Vero veniam, magni quasi asperiores quibusdam praesentium earum sint non unde debitis at ipsam assumenda animi eos? Sed atque, itaque accusantium quam ab inventore magnam rem quasi eius molestias iusto repellat nostrum odio similique accusamus vitae, quibusdam sint fuga, commodi nemo consequatur distinctio dolore blanditiis. Placeat, asperiores quibusdam ratione dolores veniam labore iste? Placeat et maiores illum nobis consectetur deleniti optio dignissimos aperiam nisi facilis officiis, corporis enim maxime magni obcaecati id natus laborum ipsum fugit. Fugiat repudiandae delectus magnam aliquam qui quis eum deleniti explicabo expedita?</p> -->
+                        </div>
+                    </div>   
+                </div>
+<!-- *************************  ARRival & Addjustment table -->
+
+        <div id = "NEW-one" style="display: none;">
+            <div class="new-one-searchbar"> 
+                <input type="text" class="input-type" name="part_no" onkeydown="AddCreate(event)" onfocus="this.value=''" style="width:50%; text-transform: uppercase; font-size: clamp(10px, 1.6vw,2rem)" placeholder="Enter Part No or Enter ">  
+                <button type="button" onclick="NEWmenu()" class="close-btn"> Back </button>
+            </div> 
+            <div class="new-table"  >
+                    <div class ="table-New-one">  
+                        <table id="table-new-1">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Part No</th>
+                                        <th>Brand</th>
+                                        <th>Description</th>
+                                        <th>Price</th>
+                                        </tr>
+                                    </thead>
                             <tbody></tbody>
                         </table> 
-                    </div>      
-                </div>
+                    </div>  
+            </div>
+        </div>                
+<!-- ************************* -->
+        <div class="savewait" style="display: none;">
+            <p style="justify-content: center; align-items: center; display: flex;">Saving Please wait....</p>
+        </div>
+
                 <div id="editbox-close" class ="diplay-edit">
                     <div class="alert-box"> <h2 style="text-align: center;">Edit Item </h2>
                         <form class="Form-container" id="myFormData">
-                            <div id="dForm">
+                            <div id="cForm">
                                 <label for="fPartno">PART NO</label>
                                 <input type="text" id="fPartno" name="partno" maxlength="30" readonly style ="background-color: rgb(205, 225, 249);">
                             </div>                            
-                            <div id="dForm">
+                            <div id="cForm">
                                 <label for="fbrand">BRAND</label>
                                     <select name="brand" id="fbrand" class="Mybrand" >
                                     </select>
                             </div>
-                            <div id="dForm">
+                            <div id="cForm">
                                 <label for="fdesrip">DESCRIPTION</label>
                                  <textarea id="fdesrip" name="desrip" class ="text-area"></textarea>
                             </div>
-                            <div id="dForm">
+                            <div id="cForm">
                                 <label for="fprice">PRICE</label>
                                 <input type="number" id="fprice" name="price" step="0.01" min="0" placeholder="Enter Price" required>
                             </div>
-                            <div id="dForm">
+                            <div id="cForm">
                                 <label for="fcategory">CATEGORY</label>
                                 <select name="category" id="fcategory" class="Mycategory" style="width:40%"></select>
                             </div>
-                            <div id="dForm">
+                            <div id="cForm">
                                 <label for="fpromo">PROMO</label>
                                 <textarea id="fpromo" name="promo" class ="text-area"> </textarea>
                             </div>    
                             <div style="display: flex; justify-content: space-evenly;" >                        
-                                <div id="dForm" style="display: inline;" >AVAILABLE   
+                                <div id="cForm" style="display: inline;" >AVAILABLE  
                                     <select id="favailable" name="active">
                                         <option value= "true" >YES</option>
                                         <option value= "false" >NO</option>
                                     </select>
                                 </div>  
-                                <div id = "dform" style="display: inline;">STATUS DELETION 
+                                <div id = "cForm" style="display: inline;">STATUS DELETION  
                                     <select name="deletion" id="fdeletion"> 
                                         <option value= "true" >YES</option>
                                         <option value= "false" >NO</option>
@@ -194,10 +302,70 @@
                         </div>                                                              
                         </form>
                     </div>
-
                 </div>
+
+            <!-- ************************* edit create-->
+
+                <div id="editbox-close-create" class ="diplay-edit">
+                    <div class="alert-box"> <h2 style="text-align: center;">Edit Item </h2>
+                        <form class="Form-container-create" id="myFormData">
+                            <div id="cForm">
+                                <label for="cPartno" style="font-size: clamp(8px, 2.5vw,2rem);">PART NO</label>
+                                <!-- <input type="text" id="cPartno" name="partno" maxlength="50" rows="4" cols="40"  readonly style ="background-color: rgb(205, 225, 249); font-size: clamp(8px, 2.1vw,2rem);"> -->
+                                <textarea type="text" id="cPartno" name="partno"  rows="1" cols="30"  readonly style ="background-color: rgb(205, 225, 249); padding-left: 5px ;font-size: clamp(8px, 2.8vw, 2rem); margin-top:5px"></textarea>
+                            
+                            </div>                            
+                            <div id="cForm">
+                                <label for="cbrand" style="font-size: clamp(8px, 2.1vw,2rem);">BRAND</label>
+                                <input type="text" name="brand" id="cbrand" maxlength="30" readonly style ="background-color: rgb(205, 225, 249); font-size: clamp(8px, 2.1vw,2rem);">
+                                    <!-- <select name="brand" id="cbrand" class="xMybrand" readonly ></select> -->
+                                    
+                            </div>
+                            <div id="cForm">
+                                <label for="cdesrip" style="font-size: clamp(8px, 2.1vw,2rem);">DESCRIPTION</label>
+                                 <textarea id="cdesrip" name="desrip" class ="text-area" style="font-size: clamp(8px, 2.3vw,2rem); align-items: center;"></textarea>
+                            </div>
+                            <div id="cForm">
+                                <label for="cprice" style="font-size: clamp(8px, 2.1vw,2rem);">PRICE</label>
+                                <input type="number" id="cprice" name="price" step="0.01" min="0" placeholder="Enter Price" required>
+                            </div>
+                            <div id="cForm">
+                                <label for="ccategory" style="font-size: clamp(8px, 2.1vw,2rem);">CATEGORY</label>
+                                <input type="text" id="ccategory" name="category" maxlength="30" readonly style ="background-color: rgb(205, 225, 249); font-size: clamp(8px, 2.1vw,2rem);">
+                                <!-- <select name="category" id="ccategory" class="xMycategory" readonly style="width:40%"></select> -->
+                            </div>
+                            <div id="cForm">
+                                <label for="cpromo" style="font-size: clamp(8px, 2.1vw,2rem);">PROMO</label>
+                                <textarea id="cpromo" name="promo" rows="1"  class ="text-area" style="font-size: clamp(8px, 2.3vw,2rem);"> </textarea>
+                            </div>    
+                            <div style="display: flex; justify-content: space-evenly;" >                        
+                                <div id="cForm" style="display: inline; font-size: clamp(8px, 2.1vw,2rem);" >AVAILABLE  
+                                    <select id="cavailable" name="active"  disabled>
+                                        <option value= "true" >YES</option>
+                                        <option value= "false" >NO</option>
+                                    </select>
+                                </div>  
+                                <div id = "cform" style="display: inline; font-size: clamp(8px, 2.1vw,2rem);">STATUS DELETION  
+                                    <select name="deletion" id="cdeletion" disabled> 
+                                        <option value= "true" >YES</option>
+                                        <option value= "false" >NO</option>
+                                    </select>
+                                </div>  
+                            </div>
+                        <div class="center-Btn">
+                            <button type ="button" class="close-btn" onclick="closeCREATE()">CLOSE</button>
+                             <button type ="button" class="close-btn" onclick="closeDeletecreate()">DELETE</button>
+                            <button type ="button" class="close-btn" onclick="closeSavecreate()">Save</button>
+                        </div>                                                              
+                        </form>
+                    </div>
+                </div>
+
+
         </div>
     </div>
 </body>
+  <!-- <script src="html2canvas.min.js"></script>
+    <script src="download.min.js"></script>  -->
     <script src ="./editing.js"></script>
 </html>

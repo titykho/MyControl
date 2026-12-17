@@ -24,6 +24,41 @@
         else
              document.getElementById('nav-1').style.display="block"
     }
+    
+    function pa1() {
+        // alert("dd")
+        const  btnx = document.getElementById('list-3-2');
+        if(btnx.style.display==="block"){
+            document.getElementById('list-3-2').style.display="none";
+             document.getElementById('list-1-3').style.display="block";
+            //  OpenArrival()
+            }
+        else{
+             document.getElementById('list-3-2').style.display="block";
+             document.getElementById('list-1-3').style.display="none";
+        }
+    }
+    function pa2() {
+
+        const  btnx = document.getElementById('list-4-2');
+        if(btnx.style.display==="block"){
+            document.getElementById('list-4-2').style.display="none";
+             document.getElementById('list-1-3').style.display="block";
+            }
+        else{
+             document.getElementById('list-4-2').style.display="block";
+             document.getElementById('list-1-3').style.display="none";
+        }
+
+    }
+
+    function clicklist2(){
+        const btn2= document.getElementById("list-1-3");
+           if(btn2.style.display==="none")
+            document.getElementById('list-1-3').style.display="block"
+        else
+             document.getElementById('list-1-3').style.display="none"   
+    }
 
     function clicklist1(){
         const  btnx1 = document.getElementById('list-1-2');
@@ -32,31 +67,34 @@
         else
              document.getElementById('list-1-2').style.display="none"   
     }
-    function clicklist2(){
-        
-       // document.getElementById("list-1-3").style.display ==="none" ? "block" : "none";
-        const btn2= document.getElementById("list-1-3");
-           if(btn2.style.display==="none")
-            document.getElementById('list-1-3').style.display="block"
-        else
-             document.getElementById('list-1-3').style.display="none"   
-    
-    }
+
 
   
 
     // **************** Edit items ***************************
 
-let Items  = []; Mbrand = []; Mcategory = []; PermissionData = [], PromoMsgTxt='';
+let Items  = []; Mbrand = []; Mcategory = []; PermissionData = []; ArrivalItems = []; PromoMsgTxt='';
 getJSONitems();
 getJSONcategory(); 
 getJSONbrand();
 getJSONpermission();
 getPromotxt();
+getarrival();
+// getJSONbrand2();
+// getJSONcategor2();
 
 
-
-
+function getarrival(){
+    //arrival items ITEM
+ const dropboxUrl ="https://dl.dropboxusercontent.com/scl/fi/dbh93amngade7h16dzaen/Recorditems.json?rlkey=8qxmwc25ltym06l9rezrjcf80&st=j5a3ekei&dl=0"
+    fetch(dropboxUrl)
+      .then(response => response.json())
+      .then(jsonData => {
+        let jsonData1=JSON.parse(JSON.stringify(jsonData));
+        ArrivalItems = [...jsonData1];
+      })
+      .catch(error => console.error("Error fetching JSON:", error));
+}
 
 function getPromotxt(){
     //ORIGINAL ITEM
@@ -106,6 +144,26 @@ fetch(dropboxUrl)
   .catch(error => console.error("Error fetching JSON:", error));
 }
 
+// getJSONbrand2();
+// getJSONcategor2()
+
+function getJSONbrand2(){
+const dropboxUrl= 'https://dl.dropboxusercontent.com/scl/fi/v7yf90wau5mce5iamcpok/brand.json?rlkey=04guyov5k6sqmq88caczt2qla&st=3p6lpyfg&raw=1'
+const dropdown = document.querySelector('.xMybrand');
+fetch(dropboxUrl)
+  .then(response => response.json())
+  .then(Mbrand => {
+        Mbrand.sort();
+        Mbrand.forEach(item => {
+        const option = document.createElement('option');
+        option.value = item;
+        option.textContent = item;
+        dropdown.appendChild(option);
+      })
+  })
+  .catch(error => console.error("Error fetching JSON:", error));
+}
+
 
 
 function getJSONcategory(){
@@ -126,10 +184,27 @@ fetch(dropboxUrl)
   .catch(error => console.error("Error fetching JSON:", error));
 }
 
+function getJSONcategor2(){
+const dropboxUrl= 'https://dl.dropboxusercontent.com/scl/fi/gfmaqxh87yt9om7qthq6m/category.json?rlkey=di2ky1i8td20kz9gc8x6s2yvy&st=wlp957qv&raw=1'
+//const dropboxUrl= 'https://dl.dropboxusercontent.com/scl/fi/v7yf90wau5mce5iamcpok/brand.json?rlkey=04guyov5k6sqmq88caczt2qla&st=3p6lpyfg&raw=1'
+const dropdown = document.querySelector('.xMycategory');
+fetch(dropboxUrl)
+  .then(response => response.json())
+  .then(Mcategory => {
+        Mcategory.sort();
+        Mcategory.forEach(item => {
+        const option = document.createElement('option');
+        option.value = item;
+        option.textContent = item;
+        dropdown.appendChild(option);
+      })
+  })
+  .catch(error => console.error("Error fetching JSON:", error));
+}
 
 function getJSONitems(){
 
-// const dropboxUrl2 = 'https://dl.dropboxusercontent.com/scl/fi/ueosrbyx67b53c2rjd6le/item4.json?rlkey=ftm8b07i4c6k0zxnamd9cz732&st=6x81c3g7&dl=0'
+ //const dropboxUrl2 = 'https://dl.dropboxusercontent.com/scl/fi/ueosrbyx67b53c2rjd6le/item4.json?rlkey=ftm8b07i4c6k0zxnamd9cz732&st=6x81c3g7&dl=0'
 const dropboxUrl2 = 'https://dl.dropboxusercontent.com/scl/fi/998tf3rypwb4kidt396d8/items.json?rlkey=h4gebw2odff7tbktvs9ki64sl&st=a0xk3clk&dl=0'
 fetch(dropboxUrl2)
   .then(response => response.json())
@@ -145,7 +220,7 @@ fetch(dropboxUrl2)
 
 function ViewItems2(data1,LookItem) {
   const tableBody = document.querySelector("#table-1 tbody");
-  const output = document.querySelector("table-div");
+  const output = document.querySelector(".table-div");
 //   console.log("items Data:", data1);
   data1.sort((a,b) => a.partno.localeCompare(b.partno));
   tableBody.innerHTML = "";
@@ -200,9 +275,12 @@ function con_price(nPrice){
     }  
  function checkEnter(event) {
     if (event.key === 'Enter') {
-        ViewItems2(Items,event.target.value.toUpperCase());
-    }
+        ViewItems2(Items,event.target.value.toUpperCase()); }
+    else
+        ViewItems2(Items,'');
 }
+
+
 
 function closeCustomAlert() {
           document.getElementById('editbox-close').style.display = 'none';             
@@ -252,36 +330,37 @@ const PromoForm = document.getElementById("promo-formdata")
     //    console.log(JSON.stringify(temp));
        document.getElementById('promo-close').style.display = 'none'; 
 
-         const dropboxArgs = {
-                path: '/Promotxt.json',
-                mode: 'overwrite',
-                autorename: false,
-                mute: false
-            };
-             try {
-                const response = await fetch(promoURL, {
-                        method: 'POST',
-                        headers: {
-                            'Authorization': `Bearer ${ACCESS_TOKEN}`,
-                            'Dropbox-API-Arg': JSON.stringify(dropboxArgs),
-                             'Content-Type': 'application/octet-stream' 
-                            // 'Content-Type': 'application/json' // Required by Dropbox Content 
-                        }, 
-                        body : JSON.stringify(promodata,null,2) 
-                })
-                if (!response.ok) {
-                    const errorText = await response.text();
-                    throw new Error(`Dropbox API error: ${errorText}`);
-                }
-                const result = await response.json();
-                // console.log('File uploaded successfully via fetch!', result);
-                alert("Message Save.......")
-                 document.querySelector(".promo-text").innerText= PromoMsgTxt;
+       dropboxsave("Promotxt",promodata) // (filenanem to dropbox, array object) saving to server  
+        //  const dropboxArgs = {
+        //         path: '/Promotxt.json',
+        //         mode: 'overwrite',
+        //         autorename: false,
+        //         mute: false
+        //     };
+        //      try {
+        //         const response = await fetch(promoURL, {
+        //                 method: 'POST',
+        //                 headers: {
+        //                     'Authorization': `Bearer ${ACCESS_TOKEN}`,
+        //                     'Dropbox-API-Arg': JSON.stringify(dropboxArgs),
+        //                      'Content-Type': 'application/octet-stream' 
+        //                     // 'Content-Type': 'application/json' // Required by Dropbox Content 
+        //                 }, 
+        //                 body : JSON.stringify(promodata,null,2) 
+        //         })
+        //         if (!response.ok) {
+        //             const errorText = await response.text();
+        //             throw new Error(`Dropbox API error: ${errorText}`);
+        //         }
+        //         const result = await response.json();
+        //         // console.log('File uploaded successfully via fetch!', result);
+        //         alert("Message Save.......")
+        //          document.querySelector(".promo-text").innerText= PromoMsgTxt;
 
-            } catch (error) {
-                console.log('Error uploading file via fetch:', error);
-                alert("Token Expired, Saving Data failed...");
-            }      
+        //     } catch (error) {
+        //         console.log('Error uploading file via fetch:', error);
+        //         alert("Token Expired, Saving Data failed...");
+        //     }      
   })
 
 
@@ -291,7 +370,7 @@ const nexform = document.getElementById("myFormData")
 //   const mypartno='';
   nexform.addEventListener('submit', async (event) => {
         event.preventDefault();
-        document.getElementById('editbox-close').style.display = 'none'; 
+          document.getElementById('editbox-close').style.display = 'none'; 
         let formObj = new FormData(nexform);
         let data = Object.fromEntries(formObj);
         const formatted = data.price.toLocaleString('en-US', {  // format numerica no.
@@ -339,16 +418,18 @@ const nexform = document.getElementById("myFormData")
                 const result = await response.json();
                 // console.log('File uploaded successfully via fetch!', result);
                 //
-                alert("Item Updated....");
-                 ViewItems2(Items,data.partno);
+               // document.getElementById('editbox-close').style.display = 'none'; 
+                alert("Item Updated....")
+                 ViewItems2(Items,data.partno)
             } catch (error) {
                 console.log('Error uploading file via fetch:', error);
                  alert("Token Expired, Saving Data failed...");
-                
+                //document.getElementById('editbox-close').style.display = 'none'; 
                 console.log(Items)
               //  ViewItems2(Items,data.partno)
             }      
-       //document.getElementById('editbox-close').style.display = 'none';      
+       
+       
     } )
 
 
@@ -467,3 +548,393 @@ function MemberApproval() {
         ViewPermission(PermissionData,event.target.value.toUpperCase());
 }}
 
+
+
+
+function Add_Adjust(arrAdd){
+
+    const  btnx = document.querySelector(".Arrival")
+    document.getElementById('nav-1').style.display="none"
+    document.getElementById('pop-up').style.display = 'none'; 
+    document.getElementById('stockStatus').innerText = arrAdd;
+    // document.getElementById('stockStatus').style.display = 'none';
+        if(btnx.style.display==="block")
+            document.querySelector(".Arrival").style.display="none";
+        else
+             document.querySelector(".Arrival").style.display="block";
+    // console.log(arrAdd)
+}
+
+function closearrival(){
+    document.querySelector(".Arrival").style.display="none";
+    document.getElementById('pop-up').style.display = 'block'; 
+    document.getElementById("firsttime").style.display="block";
+    document.getElementById("add1").style.display="block";
+    document.getElementById("table-create").style.display="none";
+    document.getElementById("addedit-1").style.display="none";
+    document.getElementById("addedit-3").style.display="none"; 
+    document.getElementById("createFile").style.display='none';
+    document.getElementById("ListMonthArrival").style.display="none";
+    document.getElementById("ListMonth").style.display="none";
+    // tempmem=tempmem.splice();
+
+}
+
+/// 00 - create    11 -  open file , 01 - price arrival, 02 - price Adjustment
+
+function OpenArrival(code){
+    // const arrayCode = ArrivalItems.map(n => n.cntlcode);
+    let coding3='';
+    let mycode = document.getElementById('stockStatus').innerText;
+    if(code ==='11') {
+        document.getElementById("add1").style.display="none";
+        if(mycode==='01') {
+            document.getElementById('stockStatus').innerText="Open ARRIVAL";
+            coding3="AR";  }
+        else {
+             document.getElementById('stockStatus').innerText="Open Price Adjust";
+             coding3="PA";  }
+        const buwan=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"]
+        let arivalMonth=[];
+        const ndate= new Date();
+        const ayear = ndate.getFullYear();
+        for(let i=0; i <=ndate.getMonth();++i){
+            arivalMonth[i]= ayear+ " "+ buwan[i];
+        }
+        const btn2= document.getElementById("ListMonth");
+        if(btn2.style.display==="none")
+            document.getElementById('ListMonth').style.display="block"
+        else
+            document.getElementById('ListMonth').style.display="none"   
+        const listContainer = document.getElementById("myMList");
+        listContainer.innerHTML = "";
+        arivalMonth.forEach(buwanan => {
+            const li = document.createElement("li");
+            li.textContent = buwanan;
+            li.style.cursor = 'pointer'; // Make it look clickable
+            li.addEventListener('click', function() {
+                    // const valuedate = this.textContent; 
+                    document.getElementById("ListMonthArrival").style.display="block";
+                    let xbuwan = buwanan;
+                    document.getElementById("ListMonth").style.display="none";  
+                    const listArrival = document.getElementById("myarrival");                   
+                    listArrival.innerHTML = "";
+                    // console.log("bdbdd ",xbuwan);
+                    // console.log("year ",xbuwan.split(' ')[0]);
+                    let chooseMonth = xbuwan.split(' ')[1]
+                    // console.log("month ",chooseMonth);
+                    // console.log("year ", ndate.getFullYear());
+
+                    let xdate = ndate.toLocaleDateString("en-US", { month: "long" }).toUpperCase();
+                    // console.log("current month ", xdate);
+                    const mayArrival = ArrivalItems.flatMap(xp => 
+                       ( chooseMonth === new Date(xp.date).toLocaleDateString("en-US", { month: "long" }).toUpperCase() && (coding3 === xp.cntlcode.substr(0, 2)) )  
+                            ? [xp.cntlcode] : [] )
+                    // console.log("choose to view" , mayArrival);
+                    if(mayArrival.length === 0){
+                        alert("No Records Found...")
+                                    document.getElementById("ListMonthArrival").style.display="none";
+                                    document.getElementById("ListMonth").style.display="none";
+                                    document.getElementById("firsttime").style.display="none";
+                    }   
+                    mayArrival.forEach(pa =>  {       //  recordd master data arrival
+                            const li2 = document.createElement("li");
+                            li2.textContent = pa;
+                            li2.style.cursor = 'pointer'; 
+                            li2.addEventListener('click', () => {
+                                    const valuecode = pa;
+                                    document.getElementById("ListMonthArrival").style.display="none";
+                                    document.getElementById("ListMonth").style.display="none";
+                                    document.getElementById("firsttime").style.display="none";
+                                    tempmem=[{}];
+                                    tempmem[0].data = [{}];
+                                    
+                                    const existingItem = ArrivalItems.find((u) => u.cntlcode === valuecode);
+                                    tempmem[0] = {...existingItem};  // Copy the existing item
+                                    document.getElementById('stockStatus').innerText+=" "+valuecode +", "+tempmem[0].content;
+                                    cf1();                                   
+                                    viewcreate();
+                            });
+                            listArrival.appendChild(li2);                 
+                    });                                     
+            });
+            listContainer.appendChild(li);
+        });
+    } else{
+        document.getElementById("firsttime").style.display="none";
+        if(mycode==='01')
+            document.getElementById('stockStatus').innerText="ARRIVAL: "
+        else
+            document.getElementById('stockStatus').innerText="PRICE ADJUSTMENT: "
+
+        CreateArrival(mycode);
+    }   
+        
+}
+
+
+
+// 00 - create    11 -  open file , 01 - price arrival, 02 - price Adjustment, 0 - creat
+
+
+function CreateArrival(code){
+     let code2='';
+    const ndate= new Date();
+    const ayear = ndate.getFullYear();
+    const adate = ndate.getDate();
+    if(code==='01')
+            code2='Ar-'
+        else
+            code2='Pa-'
+
+    const fullMonth = ndate.toLocaleString('en-US', { month: 'long' });
+    document.getElementById("createFile").style.display='block';
+    document.getElementById('ctrlno').value = code2+fullMonth+ayear+adate;
+    }
+
+
+
+function btnArrival(){
+     document.getElementById("createFile").style.display='none';
+     document.getElementById("firsttime").style.display="none";
+}
+
+function cf1(){
+    document.getElementById("table-create").style.display="block";
+    document.getElementById("addedit-1").style.display="block";
+    // document.getElementById("addedit-2").style.display="block";
+    document.getElementById("addedit-3").style.display="block";
+    document.getElementById("firsttime").style.display="none";
+    document.getElementById("createFile").style.display="none";
+}
+
+function createFiles(){
+    cf1()
+    tempmem=[{}];
+    tempmem[0].data = [{}];
+    const ndate= new Date();
+    let xcontent = document.getElementById('ctrlno1').value.toUpperCase();
+    let ctrlno = document.getElementById('ctrlno').value.toUpperCase();
+    document.getElementById('stockStatus').innerText+=" "+ctrlno+", "+xcontent;
+    const existingItem = ArrivalItems.find((u) => u.cntlcode === ctrlno);
+    if(existingItem) {
+        tempmem[0] = {...existingItem};  // Copy the existing item
+    }else {
+        tempmem[0].cntlcode = ctrlno;
+        tempmem[0].date = ndate;
+        tempmem[0].content = xcontent;
+        tempmem[0].data[0].partno = "";  
+        tempmem[0].data[0].price =0 ;  
+        tempmem[0].data[0].brand = ""; 
+        tempmem[0].data[0].desrip = "";  
+    }
+    viewcreate();
+}
+
+   function viewcreate(){ 
+    const tableBody2 = document.querySelector("#table-create tbody");
+    tempmem[0].data.sort((a,b) => a.partno.localeCompare(b.partno));
+    tableBody2.innerHTML = "";
+    // console.log("tempmem  ",  tempmem[0].data.length);
+     tempmem[0].data.forEach((data1, index) => {             
+            if(tempmem[0].data[index].partno.length !== 0) {
+                        const row = document.createElement("tr");
+                        row.dataset.index = index; // Store array index on the row
+                        const formatted = tempmem[0].data[index].price.toLocaleString('en-US', {  // format numerica no.
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        });
+                        row.innerHTML = `
+                        <tr>
+                        <td>${index}</td>
+                        <td>${tempmem[0].data[index].partno}</td>
+                        <td>${tempmem[0].data[index].brand}</td>
+                        <td>${tempmem[0].data[index].desrip}</td>
+                        <td>${formatted}</td>
+                        `;
+                        row.addEventListener("click", function() {
+                                         document.getElementById('cbrand').value =  tempmem[0].data[index].brand;
+                                         document.getElementById('cPartno').value =  tempmem[0].data[index].partno;
+                                         document.getElementById('cdesrip').value =  tempmem[0].data[index].desrip
+                                         document.getElementById("cprice").value = Number(tempmem[0].data[index].price);
+                                         document.getElementById("ccategory").value = tempmem[0].data[index].category;
+                                         document.getElementById("cpromo").value = tempmem[0].data[index].promo;
+                                         document.getElementById("cdeletion").value = tempmem[0].data[index].deletion;
+                                         document.getElementById("cavailable").value = tempmem[0].data[index].active ;
+                                         document.getElementById('editbox-close-create').style.display = 'block';                               
+                            });
+                        tableBody2.appendChild(row);     
+                }
+        
+    } )
+
+}
+
+function closeCREATE(){
+     document.getElementById('editbox-close-create').style.display = 'none';
+}
+
+function closeSavecreate(){
+    const xpart = document.getElementById('cPartno').value;
+    console.log("part  ",xpart)
+    const value1 = tempmem[0].data.findIndex(da=> da.partno === xpart)
+    tempmem[0].data[value1].brand = document.getElementById('cbrand').value;
+    tempmem[0].data[value1].partno = document.getElementById('cPartno').value; 
+    tempmem[0].data[value1].desrip = document.getElementById('cdesrip').value;
+    tempmem[0].data[value1].price = Number(document.getElementById("cprice").value);
+    tempmem[0].data[value1].category = document.getElementById("ccategory").value; 
+    tempmem[0].data[value1].promo = document.getElementById("cpromo").value;
+    tempmem[0].data[value1].deletion = document.getElementById("cdeletion").value;
+    tempmem[0].data[value1].active = document.getElementById("cavailable").value;
+    document.getElementById('editbox-close-create').style.display = 'none';
+    viewcreate();
+}
+
+function closeDeletecreate() {
+    const xpart = document.getElementById('cPartno').value;
+    const xcode = tempmem[0].cntlcode;
+    // console.log("partno ", xpart, " ctrno ", xcode)
+    const tx =tempmem.find(d => d.cntlcode = xcode)
+    if (tx) {
+        const itemindex = tx.data.findIndex(item => item.partno === xpart);
+        if (itemindex  !== -1) {
+            tx.data.splice(itemindex, 1);
+        }
+    }
+    viewcreate();
+    document.getElementById('editbox-close-create').style.display = 'none';
+   
+}
+
+function AddCreate(xevent){
+    document.getElementById("NEW-one").style.display="block"; 
+    //  console.log("AddCreate",keypress, xevent);
+    if (event.key === 'Enter') {
+        ViewItems3(Items,event.target.value.toUpperCase());  }
+    else    {
+        ViewItems3(Items,'');
+    }
+}
+
+function NEWmenu(){
+    document.getElementById("NEW-one").style.display="none";
+}
+
+
+function ViewItems3(data1,LookItem) {
+  const tableBody1 = document.querySelector("#table-new-1 tbody");
+
+  data1.sort((a,b) => a.partno.localeCompare(b.partno));
+  tableBody1.innerHTML = "";
+        data1.forEach((data1, index) => {             
+               if(data1.partno.toUpperCase().includes(LookItem) || data1.brand.toUpperCase().includes(LookItem) || data1.desrip.toUpperCase().includes(LookItem)) {
+                        const row = document.createElement("tr");
+                        row.dataset.index = index; // Store array index on the row
+                        const formatted = data1.price.toLocaleString('en-US', {  // format numerica no.
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                        });
+                        row.innerHTML = `
+                        <tr>
+                        <td>${index}</td>
+                        <td>${data1.partno}</td>
+                        <td>${data1.brand}</td>
+                        <td>${data1.desrip}</td>
+                        <td>${formatted}</td>
+                        `;
+                        row.addEventListener("click", function() {
+                            // alert("AddCreate  " + data1.brand);
+                        
+                            tempmem[0].data.push({partno:data1.partno,
+                                                desrip:data1.desrip,
+                                                brand:data1.brand,
+                                                price:Number(data1.price),
+                                                category:data1.category,
+                                                promo:data1.promo,
+                                                active:data1.active,
+                                                deletion:data1.deletion,
+                                                photo:data1.photo});
+                                // console.log("tempmem", tempmem);
+                                document.getElementById("NEW-one").style.display="none";
+                                 viewcreate();                               
+                                        });
+                        tableBody1.appendChild(row);     
+                }
+        } )              
+} 
+
+function Savecreate(){
+        const x= tempmem[0].cntlcode;
+        tempmem[0].data = tempmem[0].data.filter(user => user.partno !=="");
+        let xdate = new Date(tempmem[0].date);
+        tempmem[0].data.map( (c1, idx) => { 
+            let ndesript = tempmem[0].data[idx].desrip;
+            let nprice = Number(tempmem[0].data[idx].price);
+            let npromo = tempmem[0].data[idx].promo;                                          
+            const value2 = Items.findIndex(da1 => da1.partno === c1.partno);
+                     if(value2 !== -1){
+                            console.log("index ",value2)
+                            if(nprice !== Items[value2].price ){
+                                Items[value2].price = nprice;
+                                Items[value2].date.push({upDprice:nprice, pdate:xdate})
+                            }
+                            Items[value2].desrip = ndesript;
+                            Items[value2].promo = npromo;
+                            Items[value2].active = true;     
+                    }
+        })
+        const existingItem = ArrivalItems.findIndex((u) => u.cntlcode === x)
+        if (existingItem !== -1) {
+                ArrivalItems.splice(existingItem, 1);
+                ArrivalItems.push(tempmem[0]);
+            }else{             
+                ArrivalItems.push(tempmem[0]); 
+        }     
+        const sdate = new Date();
+        sdate.setDate(sdate.getDate());
+        document.querySelector(".savewait").style.display='block';
+        let sssdate =  new Date(xdate.setDate(xdate.getDate() + 2))
+        console.log(" condition  ", sssdate)
+        if(sdate < sssdate)  {
+            dropboxsave("items",Items) // saving to server master items 
+            dropboxsave("Recorditems",ArrivalItems) // saving to server master arrival records 
+            alert("Saved....")
+        }
+        else
+            alert("Lock Not Save....")
+        document.querySelector(".savewait").style.display='none';
+}  /// close function
+
+
+// *********************   ( drop box filename, array object name)
+
+async function dropboxsave(DPfilename,DParrayobject){
+            const url1 = 'https://content.dropboxapi.com/2/files/upload'; 
+            const dropboxArgs = {
+                path: '/'+DPfilename+'.json',
+                mode: 'overwrite',
+                autorename: false,
+                mute: false
+            };
+            try {
+                const response = await fetch(url1, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${ACCESS_TOKEN}`,
+                            'Dropbox-API-Arg': JSON.stringify(dropboxArgs),
+                             'Content-Type': 'application/octet-stream' 
+                            // 'Content-Type': 'application/json' // Required by Dropbox Content 
+                        }, 
+                        body : JSON.stringify(DParrayobject,null,2) 
+                })        
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Dropbox API error: ${errorText}`);
+                }
+                const result = await response.json();
+                // alert ('File uploaded successfully via fetch!', result);
+            } catch (error) {
+                console.log('Error uploading file via fetch:', error);
+                alert ('Token is expired.... not save');
+            } 
+}
