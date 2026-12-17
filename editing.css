@@ -428,8 +428,9 @@ select option:hover{
     box-sizing: border-box;
  }
 #ListMonthArrival li{
-    padding: 2px;
-    font-size: clap(8px, 1.8dvw, 1.6rem);
+    padding: 5px 0px;
+    /* font-size: clap(1px, .1dvw, .1rem); */
+    /* font-size: 1rem; */
 }
  #ListMonth {
     position:absolute;
@@ -469,10 +470,11 @@ select option:hover{
     margin-bottom:10px ;
     max-height: 60dvh ;
     color: rgb(3, 3, 3);
-    font-size: clap(10px,1.2vw,1.6rem);
+    font-size: .8rem;
+    /* font-size: clap(8px, .8dvw, .1.4rem); */
     background: linear-gradient(45deg, #ffc800, #a6f82c);
     border: 1px solid rgb(9, 9, 0);
-    padding: 10px 5px;
+    padding: 2px 5px;
     overflow-y: auto;
     border-radius: 5px;
     box-shadow: 0 0 15px rgba(57, 122, 252, 0.925);
